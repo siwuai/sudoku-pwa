@@ -1,0 +1,18 @@
+{
+  "name": "极简数独 · 4×4 / 6×6 / 9×9",
+  "short_name": "极简数独",
+  "description": "无广告、纯离线、适配低版本 iOS 与 iPad 横竖屏的开源数独 PWA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F8FC",
+  "theme_color": "#1E6BFF",
+  "icons": [
+    {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

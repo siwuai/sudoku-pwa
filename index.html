@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="极简数独" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#F6F8FC" id="metaThemeColor" />
+  <title>极简数独 · 4×4 / 6×6 / 9×9</title>
+  <!-- 内嵌 180x180 PNG 图标：单文件脱离服务器也能在 iPad/iPhone 主屏幕显示精致图标 -->
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    /* ======================== 基础重置与低版本 Safari 兼容 ======================== */
+    * {
+      box-sizing: border-box;
+      -webkit-box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+      font-family: ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    button {
+      font-family: inherit;
+      border: 0;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+    }
+
+    /* ======================== 三套护眼主题（兼容不支持 CSS 变量降级） ======================== */
+    body {
+      background-color: #F6F8FC;
+      color: #141B29;
+      --bg: #F6F8FC;
+      --surface: #FFFFFF;
+      --surface-muted: #EBF0F7;
+      --text: #141B29;
+      --text-muted: #64748B;
+      --given: #141B29;
+      --user: #1E6BFF;
+      --accent: #1E6BFF;
+      --accent-soft: #E9F1FF;
+      --peer: #EFF4FF;
+      --same: #D4E4FF;
+      --selected: #B7D2FF;
+      --grid-thin: #D7DFEC;
+      --grid-thick: #2C3A52;
+      --error-bg: #FDECEE;
+      --error-text: #DC2626;
+      --hint-bg: #E6F8F5;
+      --hint-border: #0D9488;
+      --hint-text: #0F766E;
+      --note: #52607A;
+      --note-active: #1E6BFF;
+      --key-bg: #FFFFFF;
+      --key-border: #DFE6F0;
+      --key-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --done-bg: #EDF1F7;
+      --done-text: #94A3B8;
+      --overlay-bg: rgba(255, 255, 255, 0.96);
+    }
+
+    body.theme-paper {
+      background-color: #F5F0E6;
+      color: #2B241B;
+      --bg: #F5F0E6;
+      --surface: #FCF9F2;
+      --surface-muted: #EAE2D3;
+      --text: #2B241B;
+      --text-muted: #786B59;
+      --given: #2B241B;
+      --user: #1D5FCC;
+      --accent: #2563EB;
+      --accent-soft: #E4ECFA;
+      --peer: #F0E8DA;
+      --same: #DDE7F8;
+      --selected: #C2D7FA;
+      --grid-thin: #D8CEBC;
+      --grid-thick: #4A3E30;
+      --error-bg: #FBE6E4;
+      --error-text: #C62828;
+      --hint-bg: #E4F4EE;
+      --hint-border: #0F766E;
+      --hint-text: #115E59;
+      --note: #6B5E4C;
+      --note-active: #1D5FCC;
+      --key-bg: #FCF9F2;
+      --key-border: #DED5C5;
+      --key-shadow: 0 2px 6px rgba(43, 36, 27, 0.06);
+      --done-bg: #EDE6D9;
+      --done-text: #A29584;
+      --overlay-bg: rgba(252, 249, 242, 0.96);
+    }
+
+    body.theme-dark {
+      background-color: #0E131D;
+      color: #EDF2F8;
+      --bg: #0E131D;
+      --surface: #161E2C;
+      --surface-muted: #1F293B;
+      --text: #EDF2F8;
+      --text-muted: #94A3B8;
+      --given: #E8EEF7;
+      --user: #60A5FA;
+      --accent: #3B82F6;
+      --accent-soft: #1E3254;
+      --peer: #1B263B;
+      --same: #243A60;
+      --selected: #2D5087;
+      --grid-thin: #28344B;
+      --grid-thick: #7D92B2;
+      --error-bg: #3D1A22;
+      --error-text: #F87171;
+      --hint-bg: #122E2C;
+      --hint-border: #14B8A6;
+      --hint-text: #5EEAD4;
+      --note: #90A4C2;
+      --note-active: #60A5FA;
+      --key-bg: #1C2638;
+      --key-border: #2C3A54;
+      --key-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --done-bg: #131A26;
+      --done-text: #4B5B73;
+      --overlay-bg: rgba(22, 30, 44, 0.96);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    /* ======================== 根容器与安全区 ======================== */
+    .app-shell {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    /* ======================== 顶部导航栏 ======================== */
+    .top-bar {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 16px 6px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .top-left, .top-right {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .pill-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 11px;
+      background-color: var(--surface);
+      border: 1px solid var(--key-border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .pill-btn:active {
+      opacity: 0.72;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      margin-left: 8px;
+    }
+
+    .pill-btn svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .pill-btn .btn-label {
+      margin-left: 5px;
+    }
+
+    /* 宫格尺寸分段切换器 */
+    .size-segment {
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      background-color: var(--surface-muted);
+      padding: 3px;
+      border-radius: 12px;
+    }
+
+    .size-tab {
+      height: 30px;
+      padding: 0 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .size-tab.active {
+      background-color: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ======================== 主舞台：默认竖屏单栏 ======================== */
+    .main-stage {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 0 16px 12px;
+      -webkit-flex: 1;
+      flex: 1;
+      min-height: 0;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+
+    .board-column {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-flex: 1;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* 状态信息栏（难度 / 失误 / 计时） */
+    .status-bar {
+      width: 100%;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding: 4px 2px 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .diff-btn {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      padding: 4px 8px;
+      margin-left: -8px;
+      border-radius: 8px;
+    }
+
+    .diff-btn:active {
+      background-color: var(--surface-muted);
+    }
+
+    .diff-btn svg {
+      width: 14px;
+      height: 14px;
+      margin-left: 4px;
+      opacity: 0.65;
+    }
+
+    .status-right {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mistake-text {
+      margin-right: 12px;
+    }
+
+    .mistake-text strong {
+      color: var(--text);
+      margin-left: 3px;
+    }
+
+    .timer-btn {
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background-color: var(--surface-muted);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .timer-btn svg {
+      width: 12px;
+      height: 12px;
+      margin-left: 5px;
+    }
+
+    /* 逻辑提示气泡 */
+    .hint-banner {
+      display: none;
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background-color: var(--hint-bg);
+      border: 1.5px solid var(--hint-border);
+      color: var(--hint-text);
+      font-size: 12px;
+      line-height: 1.5;
+      -webkit-align-items: flex-start;
+      align-items: flex-start;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .hint-banner.show {
+      display: -webkit-flex;
+      display: flex;
+    }
+
+    .hint-body {
+      -webkit-flex: 1;
+      flex: 1;
+      padding-right: 10px;
+    }
+
+    .hint-title {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .hint-actions {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .hint-apply-btn {
+      padding: 5px 12px;
+      border-radius: 8px;
+      background-color: var(--hint-border);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hint-close-btn {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--hint-text);
+      opacity: 0.8;
+    }
+
+    /* ======================== 绝对正方形棋盘（兼容 iOS 9+） ======================== */
+    .board-box {
+      position: relative;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--surface);
+      border: 2.5px solid var(--grid-thick);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .board-aspect {
+      width: 100%;
+      padding-bottom: 100%;
+      position: relative;
+    }
+
+    .board-grid {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+    }
+
+    .cell {
+      position: relative;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      background-color: var(--surface);
+      border-right: 1px solid var(--grid-thin);
+      border-bottom: 1px solid var(--grid-thin);
+      transition: background-color 0.1s ease;
+    }
+
+    .cell.size-4 { width: 25%; height: 25%; }
+    .cell.size-6 { width: 16.666667%; height: 16.666667%; }
+    .cell.size-9 { width: 11.111111%; height: 11.111111%; }
+
+    .cell.thick-r { border-right: 2.5px solid var(--grid-thick); }
+    .cell.thick-b { border-bottom: 2.5px solid var(--grid-thick); }
+    .cell.edge-r  { border-right: 0; }
+    .cell.edge-b  { border-bottom: 0; }
+
+    .cell.state-hint-rel { background-color: var(--hint-bg); }
+    .cell.state-peer     { background-color: var(--peer); }
+    .cell.state-same     { background-color: var(--same); }
+    .cell.state-selected { background-color: var(--selected); }
+    .cell.state-hint     { background-color: var(--hint-bg); box-shadow: inset 0 0 0 3px var(--hint-border); }
+    .cell.state-conflict { background-color: var(--error-bg); }
+
+    .cell-digit {
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .cell-digit.given    { color: var(--given); font-weight: 700; }
+    .cell-digit.user     { color: var(--user); font-weight: 600; }
+    .cell-digit.conflict { color: var(--error-text); }
+
+    /* 候选笔记容器（兼容低版本 iOS Flex 网格） */
+    .notes-wrap {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      bottom: 2px;
+      left: 2px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .note-item {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      color: var(--note);
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .note-item.active-note {
+      color: var(--note-active);
+      font-weight: 800;
+    }
+
+    .notes-4 .note-item { width: 50%; height: 50%; }
+    .notes-6 .note-item { width: 33.333333%; height: 50%; }
+    .notes-9 .note-item { width: 33.333333%; height: 33.333333%; }
+
+    /* 盘面内遮罩（暂停 & 胜利） */
+    .board-overlay {
+      display: none;
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-color: var(--overlay-bg);
+      z-index: 10;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .board-overlay.show {
+      display: -webkit-flex;
+      display: flex;
+    }
+
+    .win-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(30, 107, 255, 0.28);
+    }
+
+    .overlay-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .overlay-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .overlay-btns {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .primary-btn {
+      height: 40px;
+      padding: 0 22px;
+      border-radius: 20px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 4px;
+    }
+
+    .secondary-btn {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 20px;
+      background-color: var(--surface-muted);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      margin: 4px;
+    }
+
+    /* ======================== 操控区（工具条 + 数字键盘 + 模式栏） ======================== */
+    .controls-column {
+      width: 100%;
+      padding-top: 10px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+    }
+
+    /* 工具栏 5 键 */
+    .tools-row {
+      display: -webkit-flex;
+      display: flex;
+      margin: 0 -4px 10px;
+    }
+
+    .tool-slot {
+      width: 20%;
+      padding: 0 4px;
+    }
+
+    .tool-btn {
+      position: relative;
+      width: 100%;
+      height: 52px;
+      border-radius: 13px;
+      background-color: var(--surface);
+      border: 1px solid var(--key-border);
+      color: var(--text);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .tool-btn:active {
+      -webkit-transform: scale(0.96);
+      transform: scale(0.96);
+    }
+
+    .tool-btn.active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tool-btn.disabled {
+      opacity: 0.42;
+    }
+
+    .tool-btn svg {
+      width: 19px;
+      height: 19px;
+      margin-bottom: 3px;
+    }
+
+    .tool-btn span {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .notes-pill {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 5px;
+      background-color: var(--surface-muted);
+      color: var(--text-muted);
+    }
+
+    .tool-btn.active .notes-pill {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* 数字键盘容器 */
+    .numpad-wrap {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      margin: 0 -4px;
+    }
+
+    .num-slot {
+      padding: 0 4px 8px;
+    }
+
+    /* 竖屏自适应单行宽度 */
+    .numpad-4 .num-slot { width: 25%; }
+    .numpad-6 .num-slot { width: 16.666667%; }
+    .numpad-9 .num-slot { width: 11.111111%; }
+
+    .num-key {
+      width: 100%;
+      height: 58px;
+      border-radius: 14px;
+      background-color: var(--key-bg);
+      border: 1px solid var(--key-border);
+      box-shadow: var(--key-shadow);
+      color: var(--text);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+
+    .numpad-4 .num-key { height: 66px; }
+    .numpad-6 .num-key { height: 58px; }
+    .numpad-9 .num-key { height: 52px; }
+
+    .num-key:active {
+      -webkit-transform: scale(0.95);
+      transform: scale(0.95);
+    }
+
+    .num-key.locked {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(30, 107, 255, 0.3);
+    }
+
+    .num-key.done {
+      background-color: var(--done-bg);
+      border-color: transparent;
+      color: var(--done-text);
+      box-shadow: none;
+    }
+
+    .num-digit {
+      font-weight: 700;
+      line-height: 1.05;
+    }
+
+    .numpad-4 .num-digit { font-size: 28px; }
+    .numpad-6 .num-digit { font-size: 23px; }
+    .numpad-9 .num-digit { font-size: 20px; }
+
+    .num-remain {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.58;
+      margin-top: 2px;
+    }
+
+    .num-key.locked .num-remain {
+      opacity: 0.92;
+    }
+
+    /* 底部模式条 */
+    .footer-bar {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding-top: 2px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .mode-pill {
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 15px;
+      background-color: var(--surface-muted);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .mode-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      margin-right: 6px;
+    }
+
+    /* ======================== iPad 竖屏专项放大优化（768px+） ======================== */
+    @media (min-width: 768px) {
+      .top-bar {
+        padding: 14px 28px 8px;
+      }
+      .pill-btn {
+        height: 40px;
+        padding: 0 15px;
+        font-size: 14px;
+      }
+      .icon-btn {
+        width: 40px;
+        height: 40px;
+      }
+      .size-tab {
+        height: 34px;
+        padding: 0 18px;
+        font-size: 14px;
+      }
+      .main-stage {
+        max-width: 680px;
+        padding: 0 28px 20px;
+      }
+      .status-bar {
+        font-size: 15px;
+        padding: 6px 2px 10px;
+      }
+      .diff-btn {
+        font-size: 16px;
+      }
+      .tool-btn {
+        height: 60px;
+      }
+      .tool-btn svg {
+        width: 22px;
+        height: 22px;
+      }
+      .tool-btn span {
+        font-size: 12px;
+      }
+      .numpad-4 .num-key { height: 76px; }
+      .numpad-6 .num-key { height: 68px; }
+      .numpad-9 .num-key { height: 62px; }
+      .numpad-4 .num-digit { font-size: 34px; }
+      .numpad-6 .num-digit { font-size: 28px; }
+      .numpad-9 .num-digit { font-size: 24px; }
+      .num-remain { font-size: 12px; }
+      .mode-pill {
+        height: 34px;
+        padding: 0 14px;
+        font-size: 13px;
+      }
+    }
+
+    /* ======================== iPad 横屏 / 宽屏左右分栏（Split-View） ======================== */
+    body.is-landscape .main-stage {
+      max-width: 1100px;
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      padding: 6px 28px 18px;
+    }
+
+    body.is-landscape .board-column {
+      -webkit-flex: 0 0 auto;
+      flex: 0 0 auto;
+      margin-right: 32px;
+    }
+
+    body.is-landscape .controls-column {
+      width: 340px;
+      max-width: 38vw;
+      padding-top: 0;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    /* iPad 横屏专用方阵键盘：4×4 -> 2×2、6×6 -> 3×2、9×9 -> 3×3 九宫格 */
+    body.is-landscape .numpad-4 .num-slot { width: 50%; padding: 0 6px 12px; }
+    body.is-landscape .numpad-6 .num-slot { width: 33.333333%; padding: 0 5px 10px; }
+    body.is-landscape .numpad-9 .num-slot { width: 33.333333%; padding: 0 5px 10px; }
+
+    body.is-landscape .numpad-4 .num-key { height: 96px; border-radius: 18px; }
+    body.is-landscape .numpad-6 .num-key { height: 78px; border-radius: 16px; }
+    body.is-landscape .numpad-9 .num-key { height: 70px; border-radius: 15px; }
+
+    body.is-landscape .numpad-4 .num-digit { font-size: 38px; }
+    body.is-landscape .numpad-6 .num-digit { font-size: 30px; }
+    body.is-landscape .numpad-9 .num-digit { font-size: 26px; }
+
+    body.is-landscape .tools-row {
+      margin: 0 -4px 14px;
+    }
+
+    body.is-landscape .footer-bar {
+      padding-top: 6px;
+    }
+
+    /* ======================== 弹窗 / 底部抽屉（设置与统计） ======================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-color: rgba(15, 23, 42, 0.48);
+      z-index: 50;
+      -webkit-align-items: flex-end;
+      align-items: flex-end;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.show {
+      display: -webkit-flex;
+      display: flex;
+    }
+
+    @media (min-width: 768px) {
+      .modal-backdrop {
+        -webkit-align-items: center;
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      max-height: 86vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background-color: var(--surface);
+      color: var(--text);
+      border-radius: 24px 24px 0 0;
+      padding: 20px 20px 28px;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    @media (min-width: 768px) {
+      .modal-sheet {
+        border-radius: 22px;
+        padding: 22px 24px 24px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    .modal-header {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--key-border);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-done {
+      padding: 6px 14px;
+      border-radius: 10px;
+      background-color: var(--surface-muted);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .setting-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--surface-muted);
+    }
+
+    .setting-row:last-child {
+      border-bottom: 0;
+    }
+
+    .setting-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* 主题切换三按钮 */
+    .theme-picker {
+      display: -webkit-flex;
+      display: flex;
+      margin: 8px -4px 4px;
+    }
+
+    .theme-opt {
+      width: 33.333333%;
+      padding: 0 4px;
+    }
+
+    .theme-chip {
+      width: 100%;
+      height: 40px;
+      border-radius: 11px;
+      border: 1.5px solid var(--key-border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .theme-chip.active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* 纯 CSS 开关（兼容老版 iOS） */
+    .switch-btn {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      border-radius: 14px;
+      background-color: var(--surface-muted);
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease;
+    }
+
+    .switch-btn.on {
+      background-color: var(--accent);
+    }
+
+    .switch-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.18s ease;
+    }
+
+    .switch-btn.on .switch-knob {
+      -webkit-transform: translateX(20px);
+      transform: translateX(20px);
+    }
+
+    /* 统计卡片 */
+    .stats-grid {
+      display: -webkit-flex;
+      display: flex;
+      margin: 4px -5px 14px;
+    }
+
+    .stat-card-wrap {
+      width: 33.333333%;
+      padding: 0 5px;
+    }
+
+    .stat-card {
+      background-color: var(--bg);
+      border: 1px solid var(--key-border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-size {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 动画 */
+    @-webkit-keyframes shake {
+      0%, 100% { -webkit-transform: translateX(0); transform: translateX(0); }
+      25% { -webkit-transform: translateX(-3px); transform: translateX(-3px); }
+      50% { -webkit-transform: translateX(3px); transform: translateX(3px); }
+      75% { -webkit-transform: translateX(-2px); transform: translateX(-2px); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      50% { transform: translateX(3px); }
+      75% { transform: translateX(-2px); }
+    }
+    .anim-shake {
+      -webkit-animation: shake 0.24s ease-in-out;
+      animation: shake 0.24s ease-in-out;
+    }
+
+    @-webkit-keyframes pop {
+      0% { -webkit-transform: scale(0.76); transform: scale(0.76); opacity: 0.5; }
+      70% { -webkit-transform: scale(1.07); transform: scale(1.07); opacity: 1; }
+      100% { -webkit-transform: scale(1); transform: scale(1); opacity: 1; }
+    }
+    @keyframes pop {
+      0% { transform: scale(0.76); opacity: 0.5; }
+      70% { transform: scale(1.07); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .anim-pop {
+      -webkit-animation: pop 0.16s ease-out;
+      animation: pop 0.16s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button id="btnNewGame" class="pill-btn" type="button" aria-label="开始新局">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span class="btn-label">新局</span>
+        </button>
+      </div>
+
+      <div class="size-segment" role="group" aria-label="选择宫格尺寸">
+        <button type="button" class="size-tab" data-size="4">4×4</button>
+        <button type="button" class="size-tab" data-size="6">6×6</button>
+        <button type="button" class="size-tab" data-size="9">9×9</button>
+      </div>
+
+      <div class="top-right">
+        <button id="btnStats" class="pill-btn icon-btn" type="button" aria-label="成绩统计" title="成绩统计">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        </button>
+        <button id="btnSettings" class="pill-btn icon-btn" type="button" aria-label="游戏设置" title="设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主舞台：竖屏上下排布，iPad 横屏自动左右分栏 -->
+    <main class="main-stage" id="mainStage">
+      <!-- 棋盘列 -->
+      <section class="board-column" id="boardColumn">
+        <div class="status-bar" id="statusBar">
+          <button id="btnDifficulty" class="diff-btn" type="button">
+            <span id="difficultyLabel">标准</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+
+          <div class="status-right">
+            <span class="mistake-text">失误<strong id="mistakeNum">0</strong></span>
+            <button id="btnPause" class="timer-btn" type="button" aria-label="暂停或继续">
+              <span id="timerText">00:00</span>
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 竖屏时的思路气泡挂载点 -->
+        <div id="hintSlotPortrait" style="width:100%;"></div>
+
+        <!-- 绝对正方形棋盘 -->
+        <div class="board-box" id="boardBox">
+          <div class="board-aspect">
+            <div class="board-grid" id="boardGrid"></div>
+
+            <!-- 暂停层 -->
+            <div class="board-overlay" id="pauseOverlay">
+              <div class="overlay-title">已暂停</div>
+              <div class="overlay-sub">进度已自动保存，随时继续</div>
+              <div class="overlay-btns">
+                <button id="btnResume" class="primary-btn" type="button">继续解题</button>
+              </div>
+            </div>
+
+            <!-- 过关层 -->
+            <div class="board-overlay" id="winOverlay">
+              <div class="win-badge">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <div class="overlay-title">完成一局！</div>
+              <div class="overlay-sub" id="winStats">4×4 标准 · 用时 00:00 · 失误 0 次</div>
+              <div class="overlay-btns">
+                <button id="btnWinNext" class="primary-btn" type="button">再来一局</button>
+                <button id="btnWinUpgrade" class="secondary-btn" type="button">挑战 6×6</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 操控列（iPad 横屏位于右侧，竖屏位于底部） -->
+      <section class="controls-column" id="controlsColumn">
+        <!-- 横屏时的思路气泡挂载点 -->
+        <div id="hintSlotLandscape" style="width:100%;"></div>
+
+        <!-- 实际逻辑提示气泡（由布局函数动态放置，横屏下不挤动棋盘） -->
+        <div class="hint-banner" id="hintBanner">
+          <div class="hint-body">
+            <div class="hint-title" id="hintTitle">唯一余数法</div>
+            <div id="hintDesc"></div>
+          </div>
+          <div class="hint-actions">
+            <button id="btnApplyHint" class="hint-apply-btn" type="button">填入</button>
+            <button id="btnCloseHint" class="hint-close-btn" type="button">关闭</button>
+          </div>
+        </div>
+
+        <!-- 5 键核心工具条 -->
+        <div class="tools-row">
+          <div class="tool-slot">
+            <button id="btnUndo" class="tool-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+              <span>撤销</span>
+            </button>
+          </div>
+          <div class="tool-slot">
+            <button id="btnErase" class="tool-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8l9.2-9.2c.8-.8 2-.8 2.8 0l5 5c.8.8.8 2 0 2.8L13 19"/></svg>
+              <span>擦除</span>
+            </button>
+          </div>
+          <div class="tool-slot">
+            <button id="btnNotes" class="tool-btn" type="button">
+              <span class="notes-pill" id="notesPill">关</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <span>笔记</span>
+            </button>
+          </div>
+          <div class="tool-slot">
+            <button id="btnAutoNotes" class="tool-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+              <span>全标</span>
+            </button>
+          </div>
+          <div class="tool-slot">
+            <button id="btnHint" class="tool-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+              <span>思路</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 自适应数字键盘 -->
+        <div class="numpad-wrap numpad-4" id="numpad"></div>
+
+        <!-- 底部输入流切换 & 剩余统计 -->
+        <div class="footer-bar">
+          <button id="btnInputMode" class="mode-pill" type="button">
+            <span class="mode-dot"></span>
+            <span id="inputModeText">点格填数</span>
+          </button>
+          <span id="remainText" style="font-variant-numeric: tabular-nums;">待填 8 格</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span class="modal-title">设置与护眼外观</span>
+        <button id="btnCloseSettings" class="modal-done" type="button">完成</button>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <div class="setting-name" style="margin-bottom: 4px;">视觉主题</div>
+        <div class="theme-picker">
+          <div class="theme-opt"><button type="button" class="theme-chip" data-theme="light">日间洁净</button></div>
+          <div class="theme-opt"><button type="button" class="theme-chip" data-theme="paper">暖纸护眼</button></div>
+          <div class="theme-opt"><button type="button" class="theme-chip" data-theme="dark">夜间深蓝</button></div>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name">实时冲突检查</div>
+          <div class="setting-desc">同行、同列、同宫重复时柔和标红提醒</div>
+        </div>
+        <button type="button" class="switch-btn on" id="swConflict" aria-label="实时冲突检查"><span class="switch-knob"></span></button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name">自动清理关联笔记</div>
+          <div class="setting-desc">填入数字后自动抹除同区失效候选数</div>
+        </div>
+        <button type="button" class="switch-btn on" id="swAutoClean" aria-label="自动清理关联笔记"><span class="switch-knob"></span></button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name">高亮相同数字</div>
+          <div class="setting-desc">点击数字时同步照亮盘面所有同数字与笔记</div>
+        </div>
+        <button type="button" class="switch-btn on" id="swSame" aria-label="高亮相同数字"><span class="switch-knob"></span></button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name">轻柔按键音效</div>
+          <div class="setting-desc">纯本地合成音色，不消耗流量</div>
+        </div>
+        <button type="button" class="switch-btn on" id="swSound" aria-label="轻柔按键音效"><span class="switch-knob"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 成绩统计弹窗 -->
+  <div class="modal-backdrop" id="statsModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span class="modal-title">本地成绩记录</span>
+        <button id="btnCloseStats" class="modal-done" type="button">关闭</button>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div style="font-size: 12px; color: var(--text-muted); line-height: 1.6; text-align: center;">
+        纯离线本地存储 · 无广告 · 无账号追踪<br />
+        iPad / iPhone 使用 Safari「分享 → 添加到主屏幕」即可全屏离线畅玩
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       极简数独 · 严格 ES5 编写（全面兼容 iOS 9~18+ / 老款 iPad Safari / 离线单文件）
+       ===================================================================== */
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY_GAME = 'minimal_sudoku_save_v1';
+      var STORAGE_KEY_PREFS = 'minimal_sudoku_prefs_v1';
+      var STORAGE_KEY_STATS = 'minimal_sudoku_stats_v1';
+
+      var CONFIGS = {
+        4: {
+          size: 4, boxR: 2, boxC: 2,
+          difficulties: [
+            { label: '轻松', blanks: 6 },
+            { label: '标准', blanks: 8 },
+            { label: '挑战', blanks: 10 }
+          ]
+        },
+        6: {
+          size: 6, boxR: 2, boxC: 3,
+          difficulties: [
+            { label: '轻松', blanks: 14 },
+            { label: '标准', blanks: 18 },
+            { label: '挑战', blanks: 22 }
+          ]
+        },
+        9: {
+          size: 9, boxR: 3, boxC: 3,
+          difficulties: [
+            { label: '轻松', blanks: 34 },
+            { label: '标准', blanks: 44 },
+            { label: '挑战', blanks: 52 }
+          ]
+        }
+      };
+
+      var state = {
+        size: 4,
+        diffIdx: 1,
+        solution: [],
+        puzzle: [],
+        board: [],
+        notes: [],       // notes[r][c] 为数字数组（升序去重）
+        history: [],
+        selectedCell: null,
+        inputMode: 'cell-first', // 'cell-first' | 'number-first'
+        lockedNum: null,
+        notesMode: false,
+        mistakes: 0,
+        seconds: 0,
+        paused: false,
+        won: false,
+        hintData: null,
+        prefs: {
+          theme: 'light',
+          checkConflict: true,
+          autoCleanNotes: true,
+          highlightSame: true,
+          sound: true
+        },
+        stats: {
+          4: { wins: 0, best: null },
+          6: { wins: 0, best: null },
+          9: { wins: 0, best: null }
+        }
+      };
+
+      var timerId = null;
+      var audioCtx = null;
+
+      /* ======================== 本地存储容错工具 ======================== */
+      function safeGet(key) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          /* iOS 无痕模式静默忽略 */
+        }
+      }
+
+      /* ======================== 极轻柔 Web Audio 合成音效 ======================== */
+      function playTone(freq, duration, type, volume) {
+        if (!state.prefs.sound) return;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended' && audioCtx.resume) {
+            audioCtx.resume();
+          }
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(volume || 0.045, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime);
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      function playSound(kind) {
+        if (kind === 'tap') playTone(520, 0.055, 'sine', 0.035);
+        else if (kind === 'note') playTone(680, 0.04, 'triangle', 0.025);
+        else if (kind === 'erase') playTone(320, 0.06, 'sine', 0.03);
+        else if (kind === 'error') playTone(190, 0.14, 'triangle', 0.06);
+        else if (kind === 'win') {
+          playTone(523.25, 0.15, 'sine', 0.05);
+          setTimeout(function () { playTone(659.25, 0.15, 'sine', 0.05); }, 110);
+          setTimeout(function () { playTone(783.99, 0.28, 'sine', 0.055); }, 220);
+        }
+      }
+
+      /* ======================== 基础数组辅助 ======================== */
+      function shuffle(arr) {
+        var a = arr.slice();
+        var i, j, tmp;
+        for (i = a.length - 1; i > 0; i--) {
+          j = Math.floor(Math.random() * (i + 1));
+          tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+
+      function cloneBoard(b) {
+        var res = [];
+        for (var i = 0; i < b.length; i++) res.push(b[i].slice());
+        return res;
+      }
+
+      function cloneNotes(n) {
+        var res = [];
+        for (var r = 0; r < n.length; r++) {
+          var row = [];
+          for (var c = 0; c < n[r].length; c++) {
+            row.push(n[r][c].slice());
+          }
+          res.push(row);
+        }
+        return res;
+      }
+
+      function makeEmptyNotes(size) {
+        var res = [];
+        for (var r = 0; r < size; r++) {
+          var row = [];
+          for (var c = 0; c < size; c++) row.push([]);
+          res.push(row);
+        }
+        return res;
+      }
+
+      function hasNote(list, num) {
+        return list.indexOf(num) !== -1;
+      }
+
+      function removeNote(list, num) {
+        var idx = list.indexOf(num);
+        if (idx !== -1) {
+          list.splice(idx, 1);
+          return true;
+        }
+        return false;
+      }
+
+      function addNote(list, num) {
+        if (list.indexOf(num) === -1) {
+          list.push(num);
+          list.sort(function (a, b) { return a - b; });
+        }
+      }
+
+      /* ======================== 真·唯一解数独生成器 ======================== */
+      function generateSolution(size) {
+        var cfg = CONFIGS[size];
+        var boxR = cfg.boxR;
+        var boxC = cfg.boxC;
+        var base, r, c, i;
+
+        if (size === 4) {
+          base = [
+            [1, 2, 3, 4],
+            [3, 4, 1, 2],
+            [2, 1, 4, 3],
+            [4, 3, 2, 1]
+          ];
+        } else if (size === 6) {
+          base = [
+            [1, 2, 3, 4, 5, 6],
+            [4, 5, 6, 1, 2, 3],
+            [2, 3, 1, 5, 6, 4],
+            [5, 6, 4, 2, 3, 1],
+            [3, 1, 2, 6, 4, 5],
+            [6, 4, 5, 3, 1, 2]
+          ];
+        } else {
+          base = [];
+          for (r = 0; r < 9; r++) {
+            var row9 = [];
+            for (c = 0; c < 9; c++) {
+              row9.push(((Math.floor(r / 3) + (r % 3) * 3 + c) % 9) + 1);
+            }
+            base.push(row9);
+          }
+        }
+
+        // 数字重映射
+        var nums = [];
+        for (i = 1; i <= size; i++) nums.push(i);
+        nums = shuffle(nums);
+
+        var grid = [];
+        for (r = 0; r < size; r++) {
+          var nr = [];
+          for (c = 0; c < size; c++) nr.push(nums[base[r][c] - 1]);
+          grid.push(nr);
+        }
+
+        // 宫行带与带内行重排
+        var rowBands = [];
+        for (i = 0; i < size / boxR; i++) rowBands.push(i);
+        rowBands = shuffle(rowBands);
+        var rowOrder = [];
+        for (i = 0; i < rowBands.length; i++) {
+          var innerR = [];
+          for (r = 0; r < boxR; r++) innerR.push(rowBands[i] * boxR + r);
+          innerR = shuffle(innerR);
+          for (r = 0; r < innerR.length; r++) rowOrder.push(innerR[r]);
+        }
+        var gridR = [];
+        for (i = 0; i < rowOrder.length; i++) gridR.push(grid[rowOrder[i]]);
+
+        // 宫列带与带内列重排
+        var colBands = [];
+        for (i = 0; i < size / boxC; i++) colBands.push(i);
+        colBands = shuffle(colBands);
+        var colOrder = [];
+        for (i = 0; i < colBands.length; i++) {
+          var innerC = [];
+          for (c = 0; c < boxC; c++) innerC.push(colBands[i] * boxC + c);
+          innerC = shuffle(innerC);
+          for (c = 0; c < innerC.length; c++) colOrder.push(innerC[c]);
+        }
+        var finalGrid = [];
+        for (r = 0; r < size; r++) {
+          var fRow = [];
+          for (c = 0; c < size; c++) fRow.push(gridR[r][colOrder[c]]);
+          finalGrid.push(fRow);
+        }
+
+        return finalGrid;
+      }
+
+      function isSafe(grid, r, c, val, size, boxR, boxC) {
+        var i, dr, dc;
+        for (i = 0; i < size; i++) {
+          if (grid[r][i] === val || grid[i][c] === val) return false;
+        }
+        var br = Math.floor(r / boxR) * boxR;
+        var bc = Math.floor(c / boxC) * boxC;
+        for (dr = 0; dr < boxR; dr++) {
+          for (dc = 0; dc < boxC; dc++) {
+            if (grid[br + dr][bc + dc] === val) return false;
+          }
+        }
+        return true;
+      }
+
+      function countSolutions(grid, size, boxR, boxC, limitNodes) {
+        var count = 0;
+        var nodes = 0;
+
+        function solve() {
+          if (count >= 2 || nodes > limitNodes) return;
+          nodes++;
+          var bestR = -1, bestC = -1, bestCands = null;
+          var r, c, v;
+          for (r = 0; r < size; r++) {
+            for (c = 0; c < size; c++) {
+              if (grid[r][c] === 0) {
+                var cands = [];
+                for (v = 1; v <= size; v++) {
+                  if (isSafe(grid, r, c, v, size, boxR, boxC)) cands.push(v);
+                }
+                if (cands.length === 0) return;
+                if (!bestCands || cands.length < bestCands.length) {
+                  bestCands = cands;
+                  bestR = r;
+                  bestC = c;
+                  if (cands.length === 1) break;
+                }
+              }
+            }
+            if (bestCands && bestCands.length === 1) break;
+          }
+          if (bestR === -1) {
+            count++;
+            return;
+          }
+          for (var k = 0; k < bestCands.length; k++) {
+            grid[bestR][bestC] = bestCands[k];
+            solve();
+            grid[bestR][bestC] = 0;
+            if (count >= 2) return;
+          }
+        }
+
+        solve();
+        return count;
+      }
+
+      function generatePuzzle(size, targetBlanks) {
+        var cfg = CONFIGS[size];
+        var sol = generateSolution(size);
+        var puz = cloneBoard(sol);
+        var coords = [];
+        var r, c, i;
+        for (r = 0; r < size; r++) {
+          for (c = 0; c < size; c++) coords.push([r, c]);
+        }
+        coords = shuffle(coords);
+        var removed = 0;
+        var nodeLimit = size === 9 ? 1200 : 5000;
+        for (i = 0; i < coords.length; i++) {
+          if (removed >= targetBlanks) break;
+          r = coords[i][0];
+          c = coords[i][1];
+          var backup = puz[r][c];
+          puz[r][c] = 0;
+          var sols = countSolutions(cloneBoard(puz), size, cfg.boxR, cfg.boxC, nodeLimit);
+          if (sols === 1) {
+            removed++;
+          } else {
+            puz[r][c] = backup;
+          }
+        }
+        return { solution: sol, puzzle: puz };
+      }
+
+      /* ======================== 冲突检测 & 候选数 ======================== */
+      function getConflictMap(board, size, boxR, boxC) {
+        var map = {};
+        var r, c, cc, rr, dr, dc, br, bc, nr, nc, v;
+        for (r = 0; r < size; r++) {
+          for (c = 0; c < size; c++) {
+            v = board[r][c];
+            if (!v) continue;
+            for (cc = 0; cc < size; cc++) {
+              if (cc !== c && board[r][cc] === v) {
+                map[r + ',' + c] = true;
+                map[r + ',' + cc] = true;
+              }
+            }
+            for (rr = 0; rr < size; rr++) {
+              if (rr !== r && board[rr][c] === v) {
+                map[r + ',' + c] = true;
+                map[rr + ',' + c] = true;
+              }
+            }
+            br = Math.floor(r / boxR) * boxR;
+            bc = Math.floor(c / boxC) * boxC;
+            for (dr = 0; dr < boxR; dr++) {
+              for (dc = 0; dc < boxC; dc++) {
+                nr = br + dr; nc = bc + dc;
+                if ((nr !== r || nc !== c) && board[nr][nc] === v) {
+                  map[r + ',' + c] = true;
+                  map[nr + ',' + nc] = true;
+                }
+              }
+            }
+          }
+        }
+        return map;
+      }
+
+      function getCandidates(board, r, c, size, boxR, boxC) {
+        if (board[r][c] !== 0) return [];
+        var used = {};
+        var i, dr, dc, v;
+        for (i = 0; i < size; i++) {
+          if (board[r][i]) used[board[r][i]] = true;
+          if (board[i][c]) used[board[i][c]] = true;
+        }
+        var br = Math.floor(r / boxR) * boxR;
+        var bc = Math.floor(c / boxC) * boxC;
+        for (dr = 0; dr < boxR; dr++) {
+          for (dc = 0; dc < boxC; dc++) {
+            if (board[br + dr][bc + dc]) used[board[br + dr][bc + dc]] = true;
+          }
+        }
+        var res = [];
+        for (v = 1; v <= size; v++) {
+          if (!used[v]) res.push(v);
+        }
+        return res;
+      }
+
+      /* ======================== 中文分步逻辑思路引擎 ======================== */
+      function computeSmartHint() {
+        var cfg = CONFIGS[state.size];
+        var size = cfg.size, boxR = cfg.boxR, boxC = cfg.boxC;
+        var conflicts = getConflictMap(state.board, size, boxR, boxC);
+        var r, c, i, dr, dc, v;
+
+        // 0. 优先提醒已误填的格
+        for (r = 0; r < size; r++) {
+          for (c = 0; c < size; c++) {
+            if (state.board[r][c] !== 0 && state.board[r][c] !== state.solution[r][c]) {
+              return {
+                r: r, c: c, val: state.solution[r][c],
+                title: '先修正误填格',
+                desc: '第 ' + (r + 1) + ' 行第 ' + (c + 1) + ' 列的 ' + state.board[r][c] + ' 不符合最终唯一解，建议擦除或改为 ' + state.solution[r][c] + '。',
+                related: conflicts
+              };
+            }
+          }
+        }
+
+        // 1. 唯一余数法（Naked Single）
+        for (r = 0; r < size; r++) {
+          for (c = 0; c < size; c++) {
+            if (state.board[r][c] === 0) {
+              var cands = getCandidates(state.board, r, c, size, boxR, boxC);
+              if (cands.length === 1) {
+                var rel = {};
+                for (i = 0; i < size; i++) {
+                  rel[r + ',' + i] = true;
+                  rel[i + ',' + c] = true;
+                }
+                var br = Math.floor(r / boxR) * boxR;
+                var bc = Math.floor(c / boxC) * boxC;
+                for (dr = 0; dr < boxR; dr++) {
+                  for (dc = 0; dc < boxC; dc++) rel[(br + dr) + ',' + (bc + dc)] = true;
+                }
+                return {
+                  r: r, c: c, val: cands[0],
+                  title: '唯一余数法',
+                  desc: '第 ' + (r + 1) + ' 行第 ' + (c + 1) + ' 列所在的行、列、宫已排除其余数字，只剩唯一可填数字 ' + cands[0] + '。',
+                  related: rel
+                };
+              }
+            }
+          }
+        }
+
+        // 2. 宫内排除法（Hidden Single in Box）
+        var numBoxR = size / boxR;
+        var numBoxC = size / boxC;
+        for (var bR = 0; bR < numBoxR; bR++) {
+          for (var bC = 0; bC < numBoxC; bC++) {
+            var boxNum = bR * numBoxC + bC + 1;
+            for (v = 1; v <= size; v++) {
+              var spots = [];
+              var boxRel = {};
+              var exists = false;
+              for (dr = 0; dr < boxR; dr++) {
+                for (dc = 0; dc < boxC; dc++) {
+                  r = bR * boxR + dr;
+                  c = bC * boxC + dc;
+                  boxRel[r + ',' + c] = true;
+                  if (state.board[r][c] === v) exists = true;
+                  else if (state.board[r][c] === 0 && isSafe(state.board, r, c, v, size, boxR, boxC)) {
+                    spots.push([r, c]);
+                  }
+                }
+              }
+              if (!exists && spots.length === 1) {
+                return {
+                  r: spots[0][0], c: spots[0][1], val: v,
+                  title: '宫内排除法',
+                  desc: '在第 ' + boxNum + ' 宫内，数字 ' + v + ' 受行列限制，只能放在第 ' + (spots[0][0] + 1) + ' 行第 ' + (spots[0][1] + 1) + ' 列。',
+                  related: boxRel
+                };
+              }
+            }
+          }
+        }
+
+        // 3. 行内排除法（Hidden Single in Row）
+        for (r = 0; r < size; r++) {
+          for (v = 1; v <= size; v++) {
+            var rSpots = [];
+            var rowRel = {};
+            var rExists = false;
+            for (c = 0; c < size; c++) {
+              rowRel[r + ',' + c] = true;
+              if (state.board[r][c] === v) rExists = true;
+              else if (state.board[r][c] === 0 && isSafe(state.board, r, c, v, size, boxR, boxC)) {
+                rSpots.push(c);
+              }
+            }
+            if (!rExists && rSpots.length === 1) {
+              return {
+                r: r, c: rSpots[0], val: v,
+                title: '行内排除法',
+                desc: '第 ' + (r + 1) + ' 行里，只有第 ' + (rSpots[0] + 1) + ' 列还能合法放下数字 ' + v + '。',
+                related: rowRel
+              };
+            }
+          }
+        }
+
+        // 4. 兜底提示
+        var best = null;
+        for (r = 0; r < size; r++) {
+          for (c = 0; c < size; c++) {
+            if (state.board[r][c] === 0) {
+              var cs = getCandidates(state.board, r, c, size, boxR, boxC);
+              if (!best || cs.length < best.cands.length) {
+                best = { r: r, c: c, cands: cs };
+              }
+            }
+          }
+        }
+        if (best) {
+          var singleRel = {};
+          singleRel[best.r + ',' + best.c] = true;
+          return {
+            r: best.r, c: best.c, val: state.solution[best.r][best.c],
+            title: '进阶推理提示',
+            desc: '第 ' + (best.r + 1) + ' 行第 ' + (best.c + 1) + ' 列候选数较少（' + best.cands.join(' / ') + '），可点「全标」辅助排除，正解为 ' + state.solution[best.r][best.c] + '。',
+            related: singleRel
+          };
+        }
+        return null;
+      }
+
+      /* ======================== iPad / 手机双形态动态布局引擎 ======================== */
+      function updateResponsiveLayout() {
+        var vw = window.innerWidth || document.documentElement.clientWidth;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var isLandscape = (vw >= 768 && vw > vh * 1.05);
+
+        if (isLandscape) {
+          document.body.classList.add('is-landscape');
+        } else {
+          document.body.classList.remove('is-landscape');
+        }
+
+        // 移动思路提示气泡到合适挂载点（横屏放右侧操控台上方，不挤动棋盘）
+        var banner = document.getElementById('hintBanner');
+        var targetSlot = document.getElementById(isLandscape ? 'hintSlotLandscape' : 'hintSlotPortrait');
+        if (banner.parentNode !== targetSlot) {
+          targetSlot.appendChild(banner);
+        }
+
+        // 精准计算棋盘边长（彻底解决老款 iPad Safari 高度溢出或滚动问题）
+        var boardBox = document.getElementById('boardBox');
+        var statusBar = document.getElementById('statusBar');
+        var boardSize;
+
+        if (isLandscape) {
+          var maxH = vh - 122;
+          var maxW = vw - 420;
+          boardSize = Math.floor(Math.min(maxH, maxW, 600));
+          boardSize = Math.max(boardSize, 260);
+        } else {
+          var topAndCtrl = vw >= 768 ? 310 : 275;
+          var availH = vh - topAndCtrl;
+          var availW = vw - (vw >= 768 ? 56 : 32);
+          var maxCap = vw >= 768 ? 540 : 460;
+          boardSize = Math.floor(Math.min(availH, availW, maxCap));
+          boardSize = Math.max(boardSize, 240);
+        }
+
+        boardBox.style.width = boardSize + 'px';
+        statusBar.style.width = boardSize + 'px';
+        document.getElementById('hintSlotPortrait').style.width = boardSize + 'px';
+
+        // 动态设置棋盘数字字号，匹配真实像素尺寸
+        updateCellFontSizes(boardSize);
+      }
+
+      function updateCellFontSizes(boardSize) {
+        var size = state.size;
+        var cellPx = boardSize / size;
+        var digitPx = Math.floor(cellPx * (size === 4 ? 0.56 : size === 6 ? 0.58 : 0.62));
+        var notePx = Math.max(9, Math.floor(cellPx * (size === 4 ? 0.22 : size === 6 ? 0.25 : 0.27)));
+
+        var digits = document.querySelectorAll('.cell-digit');
+        var i;
+        for (i = 0; i < digits.length; i++) {
+          digits[i].style.fontSize = digitPx + 'px';
+        }
+        var notes = document.querySelectorAll('.note-item');
+        for (i = 0; i < notes.length; i++) {
+          notes[i].style.fontSize = notePx + 'px';
+        }
+      }
+
+      /* ======================== 持久化：存档 / 偏好 / 成绩 ======================== */
+      function saveGame() {
+        safeSet(STORAGE_KEY_GAME, {
+          size: state.size,
+          diffIdx: state.diffIdx,
+          solution: state.solution,
+          puzzle: state.puzzle,
+          board: state.board,
+          notes: state.notes,
+          mistakes: state.mistakes,
+          seconds: state.seconds,
+          won: state.won,
+          inputMode: state.inputMode
+        });
+      }
+
+      function savePrefs() {
+        safeSet(STORAGE_KEY_PREFS, state.prefs);
+      }
+
+      function saveStats() {
+        safeSet(STORAGE_KEY_STATS, state.stats);
+      }
+
+      function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      /* ======================== 游戏逻辑控制 ======================== */
+      function startNewGame(size, diffIdx) {
+        state.size = size || state.size;
+        var cfg = CONFIGS[state.size];
+        state.diffIdx = typeof diffIdx === 'number' ? Math.min(diffIdx, cfg.difficulties.length - 1) : state.diffIdx;
+        var diff = cfg.difficulties[state.diffIdx];
+
+        var gen = generatePuzzle(state.size, diff.blanks);
+        state.solution = gen.solution;
+        state.puzzle = gen.puzzle;
+        state.board = cloneBoard(gen.puzzle);
+        state.notes = makeEmptyNotes(state.size);
+        state.history = [];
+        state.selectedCell = null;
+        state.lockedNum = state.inputMode === 'number-first' ? 1 : null;
+        state.mistakes = 0;
+        state.seconds = 0;
+        state.paused = false;
+        state.won = false;
+        state.hintData = null;
+
+        // 默认选中第一个空格
+        outer: for (var r = 0; r < state.size; r++) {
+          for (var c = 0; c < state.size; c++) {
+            if (state.board[r][c] === 0) {
+              state.selectedCell = { r: r, c: c };
+              break outer;
+            }
+          }
+        }
+
+        startTimer();
+        saveGame();
+        renderAll();
+      }
+
+      function startTimer() {
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(function () {
+          if (!state.paused && !state.won) {
+            state.seconds++;
+            document.getElementById('timerText').textContent = formatTime(state.seconds);
+            if (state.seconds % 5 === 0) saveGame();
+          }
+        }, 1000);
+      }
+
+      function pushHistory() {
+        state.history.push({
+          board: cloneBoard(state.board),
+          notes: cloneNotes(state.notes)
+        });
+        if (state.history.length > 80) state.history.shift();
+      }
+
+      function applyNumberToCell(r, c, num) {
+        if (state.paused || state.won) return;
+        if (state.puzzle[r][c] !== 0) return;
+
+        var cfg = CONFIGS[state.size];
+        var size = cfg.size, boxR = cfg.boxR, boxC = cfg.boxC;
+        state.hintData = null;
+
+        if (state.notesMode) {
+          if (state.board[r][c] !== 0) return;
+          pushHistory();
+          if (hasNote(state.notes[r][c], num)) {
+            removeNote(state.notes[r][c], num);
+          } else {
+            addNote(state.notes[r][c], num);
+          }
+          playSound('note');
+          saveGame();
+          renderAll();
+          return;
+        }
+
+        pushHistory();
+        if (state.board[r][c] === num) {
+          state.board[r][c] = 0;
+          playSound('erase');
+          saveGame();
+          renderAll();
+          return;
+        }
+
+        state.board[r][c] = num;
+        state.notes[r][c] = [];
+
+        // 自动清理同行/同列/同宫候选笔记
+        if (state.prefs.autoCleanNotes) {
+          var i, dr, dc;
+          for (i = 0; i < size; i++) {
+            removeNote(state.notes[r][i], num);
+            removeNote(state.notes[i][c], num);
+          }
+          var br = Math.floor(r / boxR) * boxR;
+          var bc = Math.floor(c / boxC) * boxC;
+          for (dr = 0; dr < boxR; dr++) {
+            for (dc = 0; dc < boxC; dc++) {
+              removeNote(state.notes[br + dr][bc + dc], num);
+            }
+          }
+        }
+
+        var conflicts = getConflictMap(state.board, size, boxR, boxC);
+        var key = r + ',' + c;
+        var isConflict = !!conflicts[key];
+
+        if (isConflict) {
+          state.mistakes++;
+          playSound('error');
+        } else {
+          playSound('tap');
+        }
+
+        checkWin();
+        saveGame();
+        renderAll(isConflict ? key : null, key);
+      }
+
+      function checkWin() {
+        var size = state.size;
+        var r, c;
+        for (r = 0; r < size; r++) {
+          for (c = 0; c < size; c++) {
+            if (state.board[r][c] === 0) return;
+          }
+        }
+        var cfg = CONFIGS[size];
+        var conflicts = getConflictMap(state.board, size, cfg.boxR, cfg.boxC);
+        for (var k in conflicts) {
+          if (conflicts.hasOwnProperty(k)) return;
+        }
+
+        state.won = true;
+        var st = state.stats[size];
+        st.wins += 1;
+        if (st.best === null || state.seconds < st.best) {
+          st.best = state.seconds;
+        }
+        saveStats();
+        playSound('win');
+      }
+
+      /* ======================== 渲染层 ======================== */
+      function applyTheme(theme) {
+        state.prefs.theme = theme;
+        document.body.classList.remove('theme-paper');
+        document.body.classList.remove('theme-dark');
+        var metaColor = '#F6F8FC';
+        if (theme === 'paper') {
+          document.body.classList.add('theme-paper');
+          metaColor = '#F5F0E6';
+        } else if (theme === 'dark') {
+          document.body.classList.add('theme-dark');
+          metaColor = '#0E131D';
+        }
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', metaColor);
+
+        var chips = document.querySelectorAll('.theme-chip');
+        for (var i = 0; i < chips.length; i++) {
+          if (chips[i].getAttribute('data-theme') === theme) chips[i].classList.add('active');
+          else chips[i].classList.remove('active');
+        }
+        savePrefs();
+      }
+
+      function syncSwitch(id, on) {
+        var el = document.getElementById(id);
+        if (on) el.classList.add('on');
+        else el.classList.remove('on');
+      }
+
+      function renderStatsModal() {
+        var grid = document.getElementById('statsGrid');
+        grid.innerHTML = '';
+        var sizes = [4, 6, 9];
+        for (var i = 0; i < sizes.length; i++) {
+          var s = sizes[i];
+          var st = state.stats[s];
+          var wrap = document.createElement('div');
+          wrap.className = 'stat-card-wrap';
+          wrap.innerHTML =
+            '<div class="stat-card">' +
+              '<div class="stat-size">' + s + '×' + s + ' 宫格</div>' +
+              '<div class="stat-val">' + st.wins + ' 局</div>' +
+              '<div class="stat-sub">最快 ' + (st.best === null ? '--:--' : formatTime(st.best)) + '</div>' +
+            '</div>';
+          grid.appendChild(wrap);
+        }
+      }
+
+      function renderAll(shakeKey, popKey) {
+        var cfg = CONFIGS[state.size];
+        var size = cfg.size, boxR = cfg.boxR, boxC = cfg.boxC;
+        var diff = cfg.difficulties[state.diffIdx];
+        var i, r, c;
+
+        // 尺寸 Tab 高亮
+        var tabs = document.querySelectorAll('.size-tab');
+        for (i = 0; i < tabs.length; i++) {
+          if (Number(tabs[i].getAttribute('data-size')) === size) tabs[i].classList.add('active');
+          else tabs[i].classList.remove('active');
+        }
+
+        // 顶部状态
+        document.getElementById('difficultyLabel').textContent = diff.label;
+        document.getElementById('mistakeNum').textContent = state.mistakes;
+        document.getElementById('timerText').textContent = formatTime(state.seconds);
+
+        // 工具栏状态
+        var btnNotes = document.getElementById('btnNotes');
+        var notesPill = document.getElementById('notesPill');
+        if (state.notesMode) {
+          btnNotes.classList.add('active');
+          notesPill.textContent = '开';
+        } else {
+          btnNotes.classList.remove('active');
+          notesPill.textContent = '关';
+        }
+
+        var btnUndo = document.getElementById('btnUndo');
+        if (state.history.length > 0) btnUndo.classList.remove('disabled');
+        else btnUndo.classList.add('disabled');
+
+        // 模式胶囊
+        var modeText = state.inputMode === 'cell-first'
+          ? '模式：点格填数'
+          : (state.lockedNum ? '模式：锁数连点（' + state.lockedNum + '）' : '模式：锁数连点');
+        document.getElementById('inputModeText').textContent = modeText;
+
+        // 思路提示气泡
+        var hintBanner = document.getElementById('hintBanner');
+        if (state.hintData) {
+          hintBanner.classList.add('show');
+          document.getElementById('hintTitle').textContent = state.hintData.title;
+          document.getElementById('hintDesc').textContent = state.hintData.desc;
+        } else {
+          hintBanner.classList.remove('show');
+        }
+
+        // 遮罩层
+        var pauseOverlay = document.getElementById('pauseOverlay');
+        if (state.paused) pauseOverlay.classList.add('show');
+        else pauseOverlay.classList.remove('show');
+
+        var winOverlay = document.getElementById('winOverlay');
+        if (state.won) {
+          winOverlay.classList.add('show');
+          document.getElementById('winStats').textContent =
+            size + '×' + size + ' ' + diff.label + ' · 用时 ' + formatTime(state.seconds) + ' · 失误 ' + state.mistakes + ' 次';
+          var btnUp = document.getElementById('btnWinUpgrade');
+          if (size === 9) {
+            btnUp.style.display = 'none';
+          } else {
+            btnUp.style.display = 'inline-block';
+            btnUp.textContent = size === 4 ? '挑战 6×6' : '挑战 9×9';
+          }
+        } else {
+          winOverlay.classList.remove('show');
+        }
+
+        // 计算基准高亮数字与冲突
+        var conflicts = state.prefs.checkConflict ? getConflictMap(state.board, size, boxR, boxC) : {};
+        var activeNum = null;
+        if (state.inputMode === 'number-first' && state.lockedNum) {
+          activeNum = state.lockedNum;
+        } else if (state.selectedCell) {
+          var sv = state.board[state.selectedCell.r][state.selectedCell.c];
+          if (sv !== 0) activeNum = sv;
+        }
+
+        // 渲染棋盘
+        var gridEl = document.getElementById('boardGrid');
+        gridEl.innerHTML = '';
+        var emptyCount = 0;
+
+        for (r = 0; r < size; r++) {
+          for (c = 0; c < size; c++) {
+            var val = state.board[r][c];
+            if (val === 0) emptyCount++;
+            var key = r + ',' + c;
+            var isGiven = state.puzzle[r][c] !== 0;
+            var isSelected = state.selectedCell && state.selectedCell.r === r && state.selectedCell.c === c;
+            var isPeer = state.selectedCell && !isSelected && (
+              state.selectedCell.r === r ||
+              state.selectedCell.c === c ||
+              (Math.floor(state.selectedCell.r / boxR) === Math.floor(r / boxR) &&
+               Math.floor(state.selectedCell.c / boxC) === Math.floor(c / boxC))
+            );
+            var isSame = state.prefs.highlightSame && activeNum !== null && val === activeNum && !isSelected;
+            var isConflict = !!conflicts[key];
+            var isHintTarget = state.hintData && state.hintData.r === r && state.hintData.c === c;
+            var isHintRel = state.hintData && !isHintTarget && state.hintData.related && state.hintData.related[key];
+
+            var cell = document.createElement('button');
+            cell.type = 'button';
+            var cls = 'cell size-' + size;
+            if (c === size - 1) cls += ' edge-r';
+            else if ((c + 1) % boxC === 0) cls += ' thick-r';
+            if (r === size - 1) cls += ' edge-b';
+            else if ((r + 1) % boxR === 0) cls += ' thick-b';
+
+            if (isConflict) cls += ' state-conflict';
+            else if (isHintTarget) cls += ' state-hint';
+            else if (isSelected) cls += ' state-selected';
+            else if (isSame) cls += ' state-same';
+            else if (isPeer) cls += ' state-peer';
+            else if (isHintRel) cls += ' state-hint-rel';
+
+            cell.className = cls;
+
+            if (val !== 0) {
+              var span = document.createElement('span');
+              span.textContent = String(val);
+              var dCls = 'cell-digit ' + (isGiven ? 'given' : 'user');
+              if (isConflict) dCls += ' conflict';
+              if (shakeKey === key) dCls += ' anim-shake';
+              else if (popKey === key) dCls += ' anim-pop';
+              span.className = dCls;
+              cell.appendChild(span);
+            } else if (state.notes[r][c].length > 0) {
+              var notesWrap = document.createElement('div');
+              notesWrap.className = 'notes-wrap notes-' + size;
+              for (var n = 1; n <= size; n++) {
+                var nEl = document.createElement('span');
+                nEl.className = 'note-item';
+                if (hasNote(state.notes[r][c], n)) {
+                  nEl.textContent = String(n);
+                  if (activeNum === n && state.prefs.highlightSame) {
+                    nEl.className += ' active-note';
+                  }
+                }
+                notesWrap.appendChild(nEl);
+              }
+              cell.appendChild(notesWrap);
+            }
+
+            (function (rr, cc) {
+              cell.addEventListener('click', function () {
+                handleCellClick(rr, cc);
+              });
+            })(r, c);
+
+            gridEl.appendChild(cell);
+          }
+        }
+
+        document.getElementById('remainText').textContent = emptyCount === 0 ? '全部填满' : ('待填 ' + emptyCount + ' 格');
+
+        // 渲染数字键盘
+        renderNumpad(size);
+
+        // 更新字号与尺寸
+        updateResponsiveLayout();
+      }
+
+      function renderNumpad(size) {
+        var pad = document.getElementById('numpad');
+        pad.className = 'numpad-wrap numpad-' + size;
+        pad.innerHTML = '';
+
+        var counts = {};
+        var v, r, c;
+        for (v = 1; v <= size; v++) counts[v] = 0;
+        for (r = 0; r < size; r++) {
+          for (c = 0; c < size; c++) {
+            var val = state.board[r][c];
+            if (val > 0) counts[val]++;
+          }
+        }
+
+        for (v = 1; v <= size; v++) {
+          var remain = size - counts[v];
+          if (remain < 0) remain = 0;
+          var isDone = remain === 0;
+          var isLocked = state.inputMode === 'number-first' && state.lockedNum === v;
+
+          var slot = document.createElement('div');
+          slot.className = 'num-slot';
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          var bCls = 'num-key';
+          if (isLocked) bCls += ' locked';
+          else if (isDone) bCls += ' done';
+          btn.className = bCls;
+
+          btn.innerHTML =
+            '<span class="num-digit">' + v + '</span>' +
+            '<span class="num-remain">' + (isDone ? '✓' : remain) + '</span>';
+
+          (function (digit) {
+            btn.addEventListener('click', function () {
+              handleNumKeyClick(digit);
+            });
+          })(v);
+
+          slot.appendChild(btn);
+          pad.appendChild(slot);
+        }
+      }
+
+      /* ======================== 事件交互 ======================== */
+      function handleCellClick(r, c) {
+        if (state.paused || state.won) return;
+        state.selectedCell = { r: r, c: c };
+
+        if (state.inputMode === 'number-first' && state.lockedNum !== null) {
+          if (state.puzzle[r][c] === 0) {
+            applyNumberToCell(r, c, state.lockedNum);
+            return;
+          }
+        }
+        renderAll();
+      }
+
+      function handleNumKeyClick(v) {
+        if (state.paused || state.won) return;
+        if (state.inputMode === 'number-first') {
+          state.lockedNum = state.lockedNum === v ? null : v;
+          playSound('tap');
+          renderAll();
+          return;
+        }
+        if (!state.selectedCell) return;
+        applyNumberToCell(state.selectedCell.r, state.selectedCell.c, v);
+      }
+
+      function bindEvents() {
+        var i;
+        var tabs = document.querySelectorAll('.size-tab');
+        for (i = 0; i < tabs.length; i++) {
+          (function (tab) {
+            tab.addEventListener('click', function () {
+              var s = Number(tab.getAttribute('data-size'));
+              if (s !== state.size) startNewGame(s, 1);
+            });
+          })(tabs[i]);
+        }
+
+        document.getElementById('btnNewGame').addEventListener('click', function () {
+          startNewGame(state.size, state.diffIdx);
+        });
+        document.getElementById('btnWinNext').addEventListener('click', function () {
+          startNewGame(state.size, state.diffIdx);
+        });
+        document.getElementById('btnWinUpgrade').addEventListener('click', function () {
+          startNewGame(state.size === 4 ? 6 : 9, 0);
+        });
+        document.getElementById('btnDifficulty').addEventListener('click', function () {
+          var next = (state.diffIdx + 1) % CONFIGS[state.size].difficulties.length;
+          startNewGame(state.size, next);
+        });
+
+        document.getElementById('btnPause').addEventListener('click', function () {
+          if (state.won) return;
+          state.paused = !state.paused;
+          renderAll();
+        });
+        document.getElementById('btnResume').addEventListener('click', function () {
+          state.paused = false;
+          renderAll();
+        });
+
+        document.getElementById('btnUndo').addEventListener('click', function () {
+          if (state.history.length === 0 || state.paused || state.won) return;
+          var prev = state.history.pop();
+          state.board = prev.board;
+          state.notes = prev.notes;
+          state.hintData = null;
+          playSound('erase');
+          saveGame();
+          renderAll();
+        });
+
+        document.getElementById('btnErase').addEventListener('click', function () {
+          if (!state.selectedCell || state.paused || state.won) return;
+          var r = state.selectedCell.r, c = state.selectedCell.c;
+          if (state.puzzle[r][c] !== 0) return;
+          if (state.board[r][c] === 0 && state.notes[r][c].length === 0) return;
+          pushHistory();
+          state.board[r][c] = 0;
+          state.notes[r][c] = [];
+          state.hintData = null;
+          playSound('erase');
+          saveGame();
+          renderAll();
+        });
+
+        document.getElementById('btnNotes').addEventListener('click', function () {
+          state.notesMode = !state.notesMode;
+          playSound('note');
+          renderAll();
+        });
+
+        document.getElementById('btnAutoNotes').addEventListener('click', function () {
+          if (state.paused || state.won) return;
+          var cfg = CONFIGS[state.size];
+          pushHistory();
+          for (var r = 0; r < cfg.size; r++) {
+            for (var c = 0; c < cfg.size; c++) {
+              if (state.board[r][c] === 0) {
+                state.notes[r][c] = getCandidates(state.board, r, c, cfg.size, cfg.boxR, cfg.boxC);
+              }
+            }
+          }
+          playSound('note');
+          saveGame();
+          renderAll();
+        });
+
+        document.getElementById('btnHint').addEventListener('click', function () {
+          if (state.paused || state.won) return;
+          var hint = computeSmartHint();
+          if (!hint) return;
+          state.hintData = hint;
+          state.selectedCell = { r: hint.r, c: hint.c };
+          playSound('tap');
+          renderAll();
+        });
+
+        document.getElementById('btnApplyHint').addEventListener('click', function () {
+          if (!state.hintData) return;
+          var h = state.hintData;
+          var prevNotes = state.notesMode;
+          state.notesMode = false;
+          applyNumberToCell(h.r, h.c, h.val);
+          state.notesMode = prevNotes;
+          renderAll();
+        });
+
+        document.getElementById('btnCloseHint').addEventListener('click', function () {
+          state.hintData = null;
+          renderAll();
+        });
+
+        document.getElementById('btnInputMode').addEventListener('click', function () {
+          state.inputMode = state.inputMode === 'cell-first' ? 'number-first' : 'cell-first';
+          state.lockedNum = state.inputMode === 'number-first' ? 1 : null;
+          playSound('tap');
+          saveGame();
+          renderAll();
+        });
+
+        // 设置弹窗
+        var settingsModal = document.getElementById('settingsModal');
+        document.getElementById('btnSettings').addEventListener('click', function () {
+          settingsModal.classList.add('show');
+        });
+        document.getElementById('btnCloseSettings').addEventListener('click', function () {
+          settingsModal.classList.remove('show');
+        });
+        settingsModal.addEventListener('click', function (e) {
+          if (e.target === settingsModal) settingsModal.classList.remove('show');
+        });
+
+        var chips = document.querySelectorAll('.theme-chip');
+        for (i = 0; i < chips.length; i++) {
+          (function (chip) {
+            chip.addEventListener('click', function () {
+              applyTheme(chip.getAttribute('data-theme'));
+            });
+          })(chips[i]);
+        }
+
+        document.getElementById('swConflict').addEventListener('click', function () {
+          state.prefs.checkConflict = !state.prefs.checkConflict;
+          syncSwitch('swConflict', state.prefs.checkConflict);
+          savePrefs();
+          renderAll();
+        });
+        document.getElementById('swAutoClean').addEventListener('click', function () {
+          state.prefs.autoCleanNotes = !state.prefs.autoCleanNotes;
+          syncSwitch('swAutoClean', state.prefs.autoCleanNotes);
+          savePrefs();
+        });
+        document.getElementById('swSame').addEventListener('click', function () {
+          state.prefs.highlightSame = !state.prefs.highlightSame;
+          syncSwitch('swSame', state.prefs.highlightSame);
+          savePrefs();
+          renderAll();
+        });
+        document.getElementById('swSound').addEventListener('click', function () {
+          state.prefs.sound = !state.prefs.sound;
+          syncSwitch('swSound', state.prefs.sound);
+          savePrefs();
+          if (state.prefs.sound) playSound('tap');
+        });
+
+        // 统计弹窗
+        var statsModal = document.getElementById('statsModal');
+        document.getElementById('btnStats').addEventListener('click', function () {
+          renderStatsModal();
+          statsModal.classList.add('show');
+        });
+        document.getElementById('btnCloseStats').addEventListener('click', function () {
+          statsModal.classList.remove('show');
+        });
+        statsModal.addEventListener('click', function (e) {
+          if (e.target === statsModal) statsModal.classList.remove('show');
+        });
+
+        // iPad 外接键盘快捷键（方向键 + 数字 + 常用操作）
+        window.addEventListener('keydown', function (e) {
+          if (settingsModal.classList.contains('show') || statsModal.classList.contains('show')) return;
+          var key = e.key || '';
+          if (key === ' ') {
+            e.preventDefault();
+            document.getElementById('btnPause').click();
+            return;
+          }
+          if (state.paused || state.won) return;
+
+          if (key >= '1' && key <= String(state.size)) {
+            handleNumKeyClick(Number(key));
+          } else if (key === 'Backspace' || key === 'Delete') {
+            document.getElementById('btnErase').click();
+          } else if (key === 'n' || key === 'N') {
+            document.getElementById('btnNotes').click();
+          } else if (key === 'h' || key === 'H') {
+            document.getElementById('btnHint').click();
+          } else if ((key === 'z' || key === 'Z') && (e.metaKey || e.ctrlKey)) {
+            e.preventDefault();
+            document.getElementById('btnUndo').click();
+          } else if (key === 'ArrowUp' || key === 'ArrowDown' || key === 'ArrowLeft' || key === 'ArrowRight') {
+            e.preventDefault();
+            var cur = state.selectedCell || { r: 0, c: 0 };
+            var nr = cur.r, nc = cur.c;
+            if (key === 'ArrowUp') nr = (nr - 1 + state.size) % state.size;
+            if (key === 'ArrowDown') nr = (nr + 1) % state.size;
+            if (key === 'ArrowLeft') nc = (nc - 1 + state.size) % state.size;
+            if (key === 'ArrowRight') nc = (nc + 1) % state.size;
+            state.selectedCell = { r: nr, c: nc };
+            renderAll();
+          }
+        });
+
+        // 横竖屏旋转与窗口缩放监听
+        window.addEventListener('resize', updateResponsiveLayout);
+        window.addEventListener('orientationchange', function () {
+          setTimeout(updateResponsiveLayout, 120);
+        });
+      }
+
+      /* ======================== PWA Service Worker 注册（仅 HTTPS/localhost） ======================== */
+      function registerSW() {
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        }
+      }
+
+      /* ======================== 初始化入口 ======================== */
+      function init() {
+        var savedPrefs = safeGet(STORAGE_KEY_PREFS);
+        if (savedPrefs) {
+          for (var k in savedPrefs) {
+            if (savedPrefs.hasOwnProperty(k)) state.prefs[k] = savedPrefs[k];
+          }
+        }
+        var savedStats = safeGet(STORAGE_KEY_STATS);
+        if (savedStats) {
+          if (savedStats[4]) state.stats[4] = savedStats[4];
+          if (savedStats[6]) state.stats[6] = savedStats[6];
+          if (savedStats[9]) state.stats[9] = savedStats[9];
+        }
+
+        applyTheme(state.prefs.theme);
+        syncSwitch('swConflict', state.prefs.checkConflict);
+        syncSwitch('swAutoClean', state.prefs.autoCleanNotes);
+        syncSwitch('swSame', state.prefs.highlightSame);
+        syncSwitch('swSound', state.prefs.sound);
+
+        bindEvents();
+
+        // 恢复上次未完成残局，否则默认开启 4×4 标准局
+        var savedGame = safeGet(STORAGE_KEY_GAME);
+        if (savedGame && CONFIGS[savedGame.size] && savedGame.board && savedGame.solution && savedGame.puzzle && !savedGame.won) {
+          state.size = savedGame.size;
+          state.diffIdx = savedGame.diffIdx || 0;
+          state.solution = savedGame.solution;
+          state.puzzle = savedGame.puzzle;
+          state.board = savedGame.board;
+          state.notes = savedGame.notes || makeEmptyNotes(state.size);
+          state.mistakes = savedGame.mistakes || 0;
+          state.seconds = savedGame.seconds || 0;
+          state.inputMode = savedGame.inputMode || 'cell-first';
+          state.lockedNum = state.inputMode === 'number-first' ? 1 : null;
+          state.won = false;
+          state.paused = false;
+          startTimer();
+          renderAll();
+        } else {
+          startNewGame(4, 1);
+        }
+
+        registerSW();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
